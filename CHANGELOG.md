@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.26](https://github.com/egeek-tech/sofar-HYD-diag/compare/v1.7.25...v1.7.26) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/xuri/excelize/v2 ([47da8f6](https://github.com/egeek-tech/sofar-HYD-diag/commit/47da8f60b273bd93073bd19f714b7ade1a24b9bb))
+* **deps:** bump github.com/xuri/excelize/v2 from 2.11.1-0.20261011032807-402e3bdd9eae to 2.11.1 in the all-go-deps group ([0707158](https://github.com/egeek-tech/sofar-HYD-diag/commit/07071587ee88cfe369807a73cd3e541ee9ddb007))
+
 ## [1.7.25](https://github.com/egeek-tech/sofar-HYD-diag/compare/v1.7.24...v1.7.25) (2026-10-26)
 
 
