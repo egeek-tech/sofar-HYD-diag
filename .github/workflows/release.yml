@@ -6,8 +6,8 @@ name: Release
 # a published release, so release-please cuts the release as a draft and the last
 # job publishes it once every asset is in place.
 #
-# Stage 1 (job `release-please`): on every push to master, release-please scans
-# Conventional Commits since the last release and either opens/updates a
+# Stage 1 (job `release-please`): on every push to master, and once a day, release-please
+# scans Conventional Commits since the last release and either opens/updates a
 # "Release PR", or — when that Release PR is merged — updates CHANGELOG.md and
 # .release-please-manifest.json, pushes the vX.Y.Z tag and creates the GitHub
 # Release as a draft. force-tag-creation (release-please-config.json) pushes the
@@ -29,6 +29,9 @@ name: Release
 on:
   push:
     branches: [master]
+  # Picks up the bumps merged by dependabot-automerge.yml, which start no push run.
+  schedule:
+    - cron: "17 7 * * *"
 
 permissions:
   contents: read
