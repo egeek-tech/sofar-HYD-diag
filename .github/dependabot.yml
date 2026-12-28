@@ -1,3 +1,8 @@
+# dependabot-automerge.yml merges the minor and patch bumps 6 days after CI has passed.
+# The groups hold only those, so a major bump gets its own PR and waits for a human. So
+# does every Docker image, and every PR that updates an action of the release workflow.
+# The cooldown of 14 days and those 6 days leave time for a malicious release to be
+# found.
 version: 2
 
 updates:
@@ -9,10 +14,15 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "UTC"
+    cooldown:
+      default-days: 14
     groups:
       all-go-deps:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
     # Use "fix" so release-please picks Go module bumps up as a patch release.
     commit-message:
       prefix: "fix"
@@ -29,10 +39,15 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "UTC"
+    cooldown:
+      default-days: 14
     groups:
       all-actions:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
     # Use "ci" so action bumps never cut a release on their own (ci is a hidden
     # section in release-please-config.json — nothing user-facing ships).
     commit-message:
@@ -50,10 +65,15 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "UTC"
+    cooldown:
+      default-days: 14
     groups:
       all-docker:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
     # Use "fix" so release-please picks base-image bumps up as a patch release.
     commit-message:
       prefix: "fix"
